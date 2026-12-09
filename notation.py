@@ -1,12 +1,12 @@
 
-def convert(num,sist,final):
-    final += (f'{num % sist},')
+def convert(num,sist,final):                        #конвертируем в систему счисления
+    final += (f'{num % sist},')                     #добовляем числа через ,
     if num // sist !=0:
-        return convert((num//sist),sist,final)
+        return convert((num//sist),sist,final)      #рекурсия
     else:
         return (final)
 
-def translation(unsort):
+def translation(unsort):                            #перевод чисел больше 9
     massiv = unsort.split(',')
     for i in range(0, len(massiv)):
         if massiv[i] in {'10','11','12','13','14','15'}:
@@ -30,4 +30,5 @@ def main():
     final = ''
     print(translation(convert(num, sist, final)))
 
-main()
+if __name__ == '__main__':
+    main()
